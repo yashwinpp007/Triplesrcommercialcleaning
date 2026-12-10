@@ -19,7 +19,7 @@ export const servicesFaqs: Faq[] = [
 ];
 
 export const aboutFaqs: Faq[] = [
-  { q: "Where is Triple SR Commercial Cleaning based?", a: "We're based in Blacktown, NSW, and service commercial clients across Greater Sydney, with Sydney CBD as a primary focus." },
+  { q: "Where is Triple SR Commercial Cleaning based?", a: "We're based in Glendenning, NSW 2761, and service commercial clients across Greater Sydney, with Sydney CBD as a primary focus." },
   { q: "Who will be cleaning my premises?", a: "A consistent team wearing Triple SR uniforms. We tell you if the roster changes." },
   { q: "How do you keep quality consistent?", a: "We write a site-specific checklist, inspect the first cleans closely and stay in touch so any issue gets fixed quickly." },
   { q: "How can I check your reviews?", a: "Our Google Business Profile lists customer reviews, and we've featured a selection on our reviews page." },
@@ -54,7 +54,7 @@ export const quoteFaqs: Faq[] = [
 ];
 
 export const areasFaqs: Faq[] = [
-  { q: "Which areas of Sydney do you service?", a: "We service Greater Sydney, with Sydney CBD as our primary focus and Blacktown and Western Sydney as our home base." },
+  { q: "Which areas of Sydney do you service?", a: "We service Greater Sydney, with Sydney CBD as our primary focus and Glendenning and Western Sydney as our home base." },
   { q: "Do you service the Sydney CBD?", a: "Yes. We clean offices and commercial buildings in the CBD and fringe suburbs and can arrange building access with your manager." },
   { q: "Can I check whether you cover my suburb?", a: "Yes. Use the suburb checker on this page, or call us if your suburb isn't listed." },
   { q: "Is there a call-out fee for areas further away?", a: "Pricing depends on size, frequency and travel. We'll include everything in a single written quote." },

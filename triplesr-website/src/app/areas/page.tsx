@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function AreasPage() {
   return (
     <>
-      <PageHero eyebrow="Areas we service" title="Commercial cleaning across all of Sydney" lead="Sydney CBD is our primary focus, with Blacktown and Western Sydney as home base. Explore the map or check your suburb." image="office-lounge-city" />
+      <PageHero eyebrow="Areas we service" title="Commercial cleaning across all of Sydney" lead="Sydney CBD is our primary focus, with Glendenning and Western Sydney as home base. Explore the map or check your suburb." image="office-lounge-city" />
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Areas", href: "/areas" }]} />
       <section className="py-14"><div className="container-x"><SydneyMap /></div></section>
       <section className="bg-soft py-16">

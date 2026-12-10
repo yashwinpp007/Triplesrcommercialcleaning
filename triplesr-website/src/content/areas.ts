@@ -84,7 +84,7 @@ export const regions: Region[] = [
   },
   {
     slug: "western-sydney",
-    name: "Western Sydney (Blacktown base)",
+    name: "Western Sydney (Glendenning base)",
     short: "Blacktown",
     x: 20,
     y: 46,

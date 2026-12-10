@@ -5,7 +5,7 @@ export const site = {
   tagline: "Commercial cleaning across Sydney, led by the CBD.",
   description:
     "Triple SR Commercial Cleaning delivers reliable office, school, childcare, aged care, warehouse, industrial and window cleaning across Sydney, including the CBD. Free on-site quotes.",
-  address: { locality: "Blacktown", region: "NSW", country: "AU", text: "Blacktown, NSW, Australia" },
+  address: { locality: "Glendenning", region: "NSW", postcode: "2761", country: "AU", text: "Glendenning NSW 2761, Australia" },
   email: "triplesrservicespty@gmail.com",
   phoneDisplay: "1300 557 279",
   phoneTel: "+611300557279",

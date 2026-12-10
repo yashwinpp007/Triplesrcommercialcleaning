@@ -9,7 +9,7 @@ import { Arrow, Check, Pin } from "./Icons";
 
 const FULL = `0 0 ${sydneyGeo.width} ${sydneyGeo.height}`;
 const ROUTE = (() => {
-  const [bx, by] = sydneyGeo.blacktown;
+  const [bx, by] = sydneyGeo.base;
   const [cx, cy] = sydneyGeo.cbd;
   return `M${bx} ${by} Q${(bx + cx) / 2 - 20} ${Math.min(by, cy) - 70} ${cx} ${cy}`;
 })();
@@ -136,7 +136,7 @@ export function SydneyMap({ compact = false }: { compact?: boolean }) {
             );
           })}
 
-          {/* Service route: Blacktown base to the CBD */}
+          {/* Service route: home base to the CBD */}
           <path d={ROUTE} fill="none" stroke="rgba(255,255,255,.75)" strokeWidth={1.6} strokeDasharray="5 6" strokeLinecap="round" className={reduce ? "" : "map-route"} aria-hidden />
           {!reduce && (
             <circle r={3.4} fill="#5fd18a" aria-hidden>
@@ -154,11 +154,11 @@ export function SydneyMap({ compact = false }: { compact?: boolean }) {
             );
           })}
 
-          {/* Blacktown base marker */}
+          {/* Home base marker */}
           <g aria-hidden>
-            <circle cx={sydneyGeo.blacktown[0]} cy={sydneyGeo.blacktown[1]} r={9} fill="#0b2a5b" stroke="#fff" strokeWidth={2.2} />
-            <circle cx={sydneyGeo.blacktown[0]} cy={sydneyGeo.blacktown[1]} r={3.4} fill="#fff" />
-            <text x={sydneyGeo.blacktown[0]} y={sydneyGeo.blacktown[1] - 15} textAnchor="middle" fontSize={11} fontWeight={800} fill="#fff" stroke="#0b2a5b" strokeWidth={3} paintOrder="stroke">HOME BASE</text>
+            <circle cx={sydneyGeo.base[0]} cy={sydneyGeo.base[1]} r={9} fill="#0b2a5b" stroke="#fff" strokeWidth={2.2} />
+            <circle cx={sydneyGeo.base[0]} cy={sydneyGeo.base[1]} r={3.4} fill="#fff" />
+            <text x={sydneyGeo.base[0]} y={sydneyGeo.base[1] - 15} textAnchor="middle" fontSize={11} fontWeight={800} fill="#fff" stroke="#0b2a5b" strokeWidth={3} paintOrder="stroke">HOME BASE</text>
           </g>
 
           {/* CBD pin with radar pulse */}
@@ -185,7 +185,7 @@ export function SydneyMap({ compact = false }: { compact?: boolean }) {
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 pb-3 pt-1 text-xs text-white/75">
           <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-green-bright" /> Sydney CBD (primary)</span>
           <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-teal" /> Service regions</span>
-          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full border-2 border-white bg-navy" /> Blacktown home base</span>
+          <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full border-2 border-white bg-navy" /> Glendenning home base</span>
           <span className="ml-auto text-white/55">Boundaries: ABS ASGS 2021 (CC BY 4.0)</span>
         </div>
       </div>

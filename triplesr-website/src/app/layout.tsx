@@ -47,7 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     telephone: site.phoneTel,
     email: site.email,
     priceRange: "$$",
-    address: { "@type": "PostalAddress", addressLocality: site.address.locality, addressRegion: site.address.region, addressCountry: "AU" },
+    address: { "@type": "PostalAddress", addressLocality: site.address.locality, addressRegion: site.address.region, postalCode: site.address.postcode, addressCountry: "AU" },
     areaServed: [{ "@type": "City", name: "Sydney" }, ...regions.map((r) => ({ "@type": "Place", name: r.name }))],
     openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "00:00", closes: "23:59" }],
     sameAs: [site.social.instagram, site.social.facebook, site.googleProfile],

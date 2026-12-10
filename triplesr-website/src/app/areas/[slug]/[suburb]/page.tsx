@@ -57,7 +57,7 @@ export default async function SuburbPage({ params }: { params: Promise<{ slug: s
             <Reveal>
               <h2 className="text-3xl font-extrabold">Who provides commercial cleaning in {s.name}?</h2>
               <p className="mt-4 text-lg text-muted">
-                Triple SR Commercial Cleaning is a Blacktown-based commercial cleaning company that services {s.name} and the wider {s.region.name} region. Our uniformed teams clean {s.region.context}, working to a written checklist and a schedule that suits your premises, including after hours and weekends.
+                Triple SR Commercial Cleaning is a Glendenning-based commercial cleaning company that services {s.name} and the wider {s.region.name} region. Our uniformed teams clean {s.region.context}, working to a written checklist and a schedule that suits your premises, including after hours and weekends.
               </p>
               <dl className="mt-6 grid gap-3 sm:grid-cols-2">
                 {[
@@ -66,7 +66,7 @@ export default async function SuburbPage({ params }: { params: Promise<{ slug: s
                   ["Council area", `${s.lga}`],
                   ["Region", s.region.name],
                   ["From Sydney CBD", `about ${d.cbd} km`],
-                  ["From our Blacktown base", `about ${d.base} km`],
+                  ["From our Glendenning base", `about ${d.base} km`],
                 ].map(([k, v]) => (
                   <div key={k} className="rounded-2xl border border-line bg-white p-4"><dt className="text-xs font-bold uppercase tracking-wider text-teal">{k}</dt><dd className="mt-1 font-semibold text-navy">{v}</dd></div>
                 ))}

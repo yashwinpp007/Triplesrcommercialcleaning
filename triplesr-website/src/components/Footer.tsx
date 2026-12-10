@@ -41,7 +41,7 @@ export function Footer() {
           <h2 className="mb-3 font-display text-lg font-bold !text-white">Areas we service</h2>
           <ul className="space-y-2 text-sm text-white/80">
             {regions.slice(0, 8).map((r) => (
-              <li key={r.slug}><Link className="hover:text-white hover:underline" href={`/areas/${r.slug}`}>{r.name.replace(" (Blacktown base)", "")}</Link></li>
+              <li key={r.slug}><Link className="hover:text-white hover:underline" href={`/areas/${r.slug}`}>{r.name.replace(" (Glendenning base)", "")}</Link></li>
             ))}
             <li><Link className="font-bold text-green-bright hover:underline" href="/areas">All areas →</Link></li>
           </ul>
@@ -62,7 +62,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10 py-5 text-center text-xs text-white/70">
-        © {new Date().getFullYear()} {site.name}. Servicing Sydney CBD and Greater Sydney from Blacktown, NSW.
+        © {new Date().getFullYear()} {site.name}. Servicing Sydney CBD and Greater Sydney from Glendenning, NSW 2761.
       </div>
     </footer>
   );

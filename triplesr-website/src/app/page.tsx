@@ -142,7 +142,7 @@ export default function Home() {
           <Reveal className="mb-10 max-w-2xl">
             <p className="eyebrow">Our service areas</p>
             <h2 id="map-heading" className="mt-2 text-3xl font-extrabold sm:text-4xl">Proudly servicing businesses across Sydney</h2>
-            <p className="mt-3 text-lg text-muted">Based in Blacktown, with the Sydney CBD as our focus. Explore the map or check your suburb.</p>
+            <p className="mt-3 text-lg text-muted">Based in Glendenning, with the Sydney CBD as our focus. Explore the map or check your suburb.</p>
           </Reveal>
           <Reveal>
             <SydneyMap />

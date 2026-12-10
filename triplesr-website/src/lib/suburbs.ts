@@ -27,7 +27,7 @@ export const suburbsOf = (regionSlug: string) => suburbs.filter((s) => s.region.
 export const findSuburb = (regionSlug: string, slug: string) => suburbs.find((s) => s.region.slug === regionSlug && s.slug === slug);
 
 const CBD = { lat: -33.8688, lon: 151.2093 };
-const BASE = { lat: -33.771, lon: 150.9063 }; // Blacktown
+const BASE = { lat: -33.7485, lon: 150.855 }; // Glendenning
 
 /** Great-circle distance in km (straight line, not driving distance). */
 export function km(a: { lat: number; lon: number }, b: { lat: number; lon: number }) {
@@ -90,7 +90,7 @@ export function suburbFaqs(s: Suburb): Faq[] {
     },
     {
       q: `How far is ${s.name} from Triple SR's base?`,
-      a: `${s.name} is roughly ${d.base} km (straight line) from our Blacktown base and ${d.cbd} km from the Sydney CBD. Travel is built into your written quote, so there are no surprise call-out charges.`,
+      a: `${s.name} is roughly ${d.base} km (straight line) from our Glendenning base and ${d.cbd} km from the Sydney CBD. Travel is built into your written quote, so there are no surprise call-out charges.`,
     },
     {
       q: `How do I get a commercial cleaning quote in ${s.name}?`,

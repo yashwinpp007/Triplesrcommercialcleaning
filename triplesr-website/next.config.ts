@@ -41,6 +41,8 @@ const nextConfig: NextConfig = {
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
         ],
       },
+      // The email signature embeds this logo from other origins. Must stay after the rule above to override it.
+      { source: "/logo-horizontal.png", headers: [{ key: "Cross-Origin-Resource-Policy", value: "cross-origin" }] },
     ];
   },
 };

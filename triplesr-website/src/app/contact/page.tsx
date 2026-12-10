@@ -10,8 +10,8 @@ import { Clock, Facebook, Instagram, Mail, Phone, Pin } from "@/components/Icons
 import { ReviewsSection } from "@/components/ReviewsSection";
 
 export const metadata: Metadata = {
-  title: "Contact Triple SR Commercial Cleaning | Blacktown, Sydney",
-  description: "Call 1300 557 279 or send a quote request. Triple SR Commercial Cleaning, Blacktown NSW, servicing Sydney CBD and Greater Sydney.",
+  title: "Contact Triple SR Commercial Cleaning | Glendenning, Sydney",
+  description: "Call 1300 557 279 or send a quote request. Triple SR Commercial Cleaning, Glendenning NSW 2761, servicing Sydney CBD and Greater Sydney.",
   alternates: { canonical: "/contact" },
 };
 
@@ -36,7 +36,7 @@ export default function ContactPage() {
               <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="btn btn-outline px-5"><Instagram className="h-5 w-5" /> Instagram</a>
               <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="btn btn-outline px-5"><Facebook className="h-5 w-5" /> Facebook</a>
             </div>
-            <a href="https://www.google.com/maps/search/?api=1&query=Blacktown+NSW" target="_blank" rel="noopener noreferrer" className="block rounded-3xl border border-line bg-soft p-5 font-bold text-teal hover:border-teal">Open Blacktown in Google Maps →</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Glendenning+NSW+2761" target="_blank" rel="noopener noreferrer" className="block rounded-3xl border border-line bg-soft p-5 font-bold text-teal hover:border-teal">Open Glendenning in Google Maps →</a>
           </Reveal>
           <QuoteForm id="contact-quote" />
         </div>

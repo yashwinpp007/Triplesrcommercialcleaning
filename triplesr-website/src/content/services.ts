@@ -349,7 +349,7 @@ export const services: Service[] = [
       { q: "How is industrial cleaning different from factory cleaning?", a: "Industrial cleaning covers a broad range of workshop and industrial sites. Factory cleaning focuses on production environments and line-side cleaning. See our factory cleaning page for that scope." },
       { q: "Do you handle hazardous materials?", a: "We don't handle hazardous or regulated waste. We'll discuss what's involved with your site and tell you if a job needs a licensed specialist." },
       { q: "Can you clean outside business hours?", a: "Yes. Evening, night and weekend cleans are available to avoid disrupting your operations." },
-      { q: "Do you service industrial areas in Western Sydney?", a: "Yes. We're based in Blacktown and regularly work around Eastern Creek, Huntingwood, Wetherill Park and surrounding industrial areas, as well as across Sydney." },
+      { q: "Do you service industrial areas in Western Sydney?", a: "Yes. We're based in Glendenning and regularly work around Eastern Creek, Huntingwood, Wetherill Park and surrounding industrial areas, as well as across Sydney." },
     ],
     related: ["factory-cleaning", "warehouse-cleaning", "commercial-end-of-lease-cleaning"],
     compare: { text: "Cleaning a production line or manufacturing site? See factory cleaning.", to: "/services/factory-cleaning" },

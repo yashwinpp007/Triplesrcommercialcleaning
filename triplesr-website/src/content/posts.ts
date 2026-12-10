@@ -170,7 +170,7 @@ export const posts: Post[] = [
       },
       {
         t: "p",
-        text: "Triple SR Commercial Cleaning is based in Blacktown and cleans offices across Sydney, with the CBD as a primary focus. See our [service areas](/areas), or [contact us](/get-a-quote) for a free quote.",
+        text: "Triple SR Commercial Cleaning is based in Glendenning and cleans offices across Sydney, with the CBD as a primary focus. See our [service areas](/areas), or [contact us](/get-a-quote) for a free quote.",
       },
     ],
     faqs: [

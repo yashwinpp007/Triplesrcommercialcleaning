@@ -8,15 +8,15 @@ import { Check } from "@/components/Icons";
 import { ReviewsSection } from "@/components/ReviewsSection";
 
 export const metadata: Metadata = {
-  title: "About Triple SR Commercial Cleaning | Blacktown, Sydney",
-  description: "Triple SR Commercial Cleaning is a Blacktown-based cleaning company servicing Sydney CBD and Greater Sydney with uniformed, consistent teams.",
+  title: "About Triple SR Commercial Cleaning | Glendenning, Sydney",
+  description: "Triple SR Commercial Cleaning is a Glendenning-based cleaning company servicing Sydney CBD and Greater Sydney with uniformed, consistent teams.",
   alternates: { canonical: "/about" },
 };
 
 export default function About() {
   return (
     <>
-      <PageHero eyebrow="About us" title="Sydney commercial cleaners who turn up and get it done" lead="Triple SR Commercial Cleaning is based in Blacktown and cleans commercial sites across Greater Sydney, with the CBD as a primary focus." image="team-kitchen-mopping-2" />
+      <PageHero eyebrow="About us" title="Sydney commercial cleaners who turn up and get it done" lead="Triple SR Commercial Cleaning is based in Glendenning and cleans commercial sites across Greater Sydney, with the CBD as a primary focus." image="team-kitchen-mopping-2" />
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "About", href: "/about" }]} />
       <section className="py-16">
         <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-center">
