@@ -43,6 +43,7 @@ const nextConfig: NextConfig = {
       },
       // The email signature embeds this logo from other origins. Must stay after the rule above to override it.
       { source: "/logo-horizontal.png", headers: [{ key: "Cross-Origin-Resource-Policy", value: "cross-origin" }] },
+      { source: "/email-signature-logo.png", headers: [{ key: "Cross-Origin-Resource-Policy", value: "cross-origin" }] },
     ];
   },
 };
