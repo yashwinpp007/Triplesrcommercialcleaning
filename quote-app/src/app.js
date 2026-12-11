@@ -14,7 +14,7 @@ const KEY = 'tsr-app-v1';
 const DEFAULT_SETTINGS = {
   name: 'Triple SR Cleaning Services Pty Ltd', abn: '25 696 443 160', phone: '1300 557 279', email: 'triplesrservicespty@gmail.com',
   web: 'triplesrcommercialcleaning.com.au', address: 'Glendenning NSW 2761', preparedBy: '',
-  accountName: '', bsb: '', accountNo: '', gst: 'none', rating: '4.6 ★', reviews: '36 Google reviews',
+  accountName: '', bsb: '', accountNo: '', gst: 'none',
   quoteTerms: ['All amounts are in Australian dollars (AUD).', 'This quote is valid until the date shown above.',
     'Pricing is based on the scope and site conditions inspected or described. Changes are agreed in writing before they affect the price.',
     'Invoices are payable within 7 days of the invoice date.', 'One-off work is invoiced on completion. Recurring services are invoiced monthly.',
@@ -33,6 +33,9 @@ let tab = 'edit';
 const S = () => {
   // Settings saved before the business was renamed move to the new name.
   if (store.settings.name === 'Triple SR Commercial Cleaning') store.settings.name = DEFAULT_SETTINGS.name;
+  // The Google rating is no longer shown, so drop it from settings saved earlier.
+  delete store.settings.rating;
+  delete store.settings.reviews;
   return store.settings;
 };
 const cur = () => store.docs.find(d => d.id === store.current);
@@ -147,8 +150,7 @@ function settingsForm() {
   const s = S(), f = (l, k) => field(l, k, s[k]);
   return box('Business', `${f('Business name', 'name')}<div class="g2">${f('ABN', 'abn')}${f('Phone', 'phone')}</div>${f('Email', 'email')}${f('Website', 'web')}${f('Address', 'address')}${f('Default "Prepared by" name', 'preparedBy')}`)
     + box('Bank details', `${f('Account name', 'accountName')}<div class="g2">${f('BSB', 'bsb')}${f('Account number', 'accountNo')}</div><p class="note">Printed on every quote and invoice.</p>`)
-    + box('Defaults for new documents', `${select('GST', 'gst', s.gst, GST)}<div class="g2">${f('Google rating', 'rating')}${f('Review count text', 'reviews')}</div>
-       ${area('Quote terms', 'quoteTerms', s.quoteTerms, 8)}${area('Invoice terms', 'invoiceTerms', s.invoiceTerms, 4)}`);
+    + box('Defaults for new documents', `${select('GST', 'gst', s.gst, GST)}${area('Quote terms', 'quoteTerms', s.quoteTerms, 8)}${area('Invoice terms', 'invoiceTerms', s.invoiceTerms, 4)}`);
 }
 
 /* ---------- preview with automatic page breaks ---------- */
@@ -207,7 +209,7 @@ function paginate(d) {
       <div class="hero" style="background-image:url(${ASSETS.photo})"><div><div class="eye">Quotation</div><h1>A cleaner workplace, held to a higher standard.</h1><p>Prepared for <b>${esc(d.client || 'Client name')}</b></p></div></div>
       <div class="meta"><div><label>Quote no.</label><span>${esc(d.no)}</span></div><div><label>Date issued</label><span>${niceDate(d.date)}</span></div><div><label>Valid until</label><span>${niceDate(d.due)}</span></div><div><label>Prepared by</label><span>${esc(d.preparedBy || s.name.split(' ').slice(0, 2).join(' '))}</span></div></div>
       <div class="body"><div class="two">${clientCard}<div><p>Dear ${esc(first || 'Sir or Madam')},</p><p class="pre">${esc(d.letter)}</p><p>Warm regards,<br><b>${esc(s.name)}</b></p></div></div></div>
-      <div class="proof"><div><b>20+</b><span>Years experience</span></div>${(s.rating + s.reviews).trim() ? `<div><b>${esc(s.rating)}</b><span>${esc(s.reviews)}</span></div>` : ''}<div><b>24/7</b><span>Open every day</span></div><div><b>Free</b><span>On-site quotes</span></div></div>
+      <div class="proof"><div><b>20+</b><span>Years experience</span></div><div><b>24/7</b><span>Open every day</span></div><div><b>Free</b><span>On-site quotes</span></div></div>
       <div class="rule"></div></section>`));
     newPage(false);
   } else {

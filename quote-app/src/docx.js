@@ -110,7 +110,7 @@ async function buildDocx(d) {
     out.push(table([3500, 300, WIDTH - 3800], [row([clientCell(3500), cell('', 300), cell(
       para('Dear ' + (first || 'Sir or Madam') + ',', { after: 120 }) + d.letter.split(/\n+/).filter(Boolean).map(t => para(t, { after: 120 })).join('') +
       para('Warm regards,', { after: 0 }) + para(s.name, { b: true, color: NAVY }), WIDTH - 3800)])]));
-    out.push(P(R(['20+ years experience', `${s.rating} ${s.reviews}`.trim(), 'Open every day, 24 hours', 'Free on-site quotes'].filter(Boolean).join('   ·   '), { color: TEAL, b: true, size: 8.5 }), { align: 'center', before: 240 }));
+    out.push(P(R('20+ years experience   ·   Open every day, 24 hours   ·   Free on-site quotes', { color: TEAL, b: true, size: 8.5 }), { align: 'center', before: 240 }));
   } else {
     out.push(masthead(P(R(docTitle(d), { b: true, caps: true, color: NAVY, size: 22, track: 20 }), { align: 'right', after: 0 }) +
       P(R(d.no, { b: true, color: NAVY, size: 11 }), { align: 'right', after: 40 }) + contactLines), gap());

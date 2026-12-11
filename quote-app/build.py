@@ -60,7 +60,8 @@ services = json.dumps(json.loads(services) + APP_ONLY_SERVICES)
 html = (here / 'src/app.html').read_text()
 for key, value in {'__ASSETS__': json.dumps(assets), '__SERVICES__': services.replace('<', '\\u003c'),
                    '__DOCX__': (here / 'src/docx.js').read_text(), '__APP__': (here / 'src/app.js').read_text(),
-                   '__SYNC__': (here / 'src/sync.js').read_text()}.items():
+                   '__SYNC__': (here / 'src/sync.js').read_text(),
+                   '__UI_CSS__': (here / 'src/ui.css').read_text(), '__UI__': (here / 'src/ui.js').read_text()}.items():
     html = html.replace(key, value)
 out = here / 'Triple-SR-Quotes.html'
 out.write_text(html)
