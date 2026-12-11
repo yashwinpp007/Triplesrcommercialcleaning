@@ -15,6 +15,7 @@ button.go{background:var(--green);border-color:var(--green);color:#fff}
 button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
 button.link{border:0;background:none;color:var(--teal);padding:4px 0}
 button.danger{color:#b3261e}
+#sync-status{font-size:12px;color:#bfe6c5}#sync-status.bad{color:#ffd166;font-weight:700}
 .layout{display:grid;grid-template-columns:440px 1fr;height:100vh;padding-top:60px}
 aside{overflow:auto;background:#fff;border-right:1px solid var(--line)}
 main{overflow:auto;padding:22px}
@@ -133,6 +134,7 @@ td b{color:var(--navy)}td small{display:block;font-size:7.8pt;color:var(--muted)
 </style></head><body>
 <header class="top">
  <h1>Triple SR <span>Quotes &amp; Invoices</span></h1>
+ <span id="sync-status" role="status"></span>
  <button class="ghost" data-act="new-quote">+ New quote</button>
  <button class="ghost" data-act="new-invoice">+ New invoice</button>
  <button data-act="word">Download Word</button>
@@ -148,6 +150,8 @@ td b{color:var(--navy)}td small{display:block;font-size:7.8pt;color:var(--muted)
 </div>
 <input type="file" id="import" accept=".json,application/json" hidden>
 <script>const ASSETS=__ASSETS__;const SERVICES=__SERVICES__;</script>
+<!--SYNC_CONFIG-->
 <script>__DOCX__</script>
 <script>__APP__</script>
+<script>__SYNC__</script>
 </body></html>

@@ -36,6 +36,7 @@ const cur = () => store.docs.find(d => d.id === store.current);
 function persist() {
   try { localStorage.setItem(KEY, JSON.stringify(store)); }
   catch (e) { alert('Could not save in this browser. Download a backup now.'); }
+  if (typeof queueSync === 'function') queueSync();
 }
 
 function nextNumber(type) {
@@ -126,7 +127,7 @@ function editForm(d) {
 }
 function savedList() {
   return `<fieldset><label class="f"><span>Search by client or number</span><input id="search"></label><div id="list">${listRows('')}</div></fieldset>`
-    + box('Backup', `<p class="note">Documents are stored only in this browser on this computer. Download a backup regularly.</p>
+    + box('Backup', `<p class="note">${window.TSR_SYNC ? 'Documents are shared across your devices. A backup is still worth keeping.' : 'Documents are stored only in this browser on this computer. Download a backup regularly.'}</p>
        <button data-act="export">Download backup</button> <button data-act="import">Restore from backup</button>`);
 }
 function listRows(term) {
@@ -318,7 +319,7 @@ const actions = {
     store.docs = store.docs.filter(o => o !== d);
     if (store.docs.length) { store.current = store.docs[0].id; persist(); renderAll(); } else create(newDoc('quote'));
   },
-  export: () => download(new Blob([JSON.stringify(store, null, 1)], { type: 'application/json' }), `TripleSR backup ${isoDay(new Date())}.json`),
+  export: () => download(new Blob([JSON.stringify({ settings: store.settings, docs: store.docs, current: store.current }, null, 1)], { type: 'application/json' }), `TripleSR backup ${isoDay(new Date())}.json`),
   import: () => $('#import').click(),
   pdf: () => {
     clearTimeout(timer); renderPreview();
@@ -356,8 +357,10 @@ $('#import').addEventListener('change', async e => {
   try {
     const data = JSON.parse(await file.text());
     if (!Array.isArray(data.docs) || !data.settings || !data.docs.every(d => /^[a-z0-9]+$/.test(d.id) && typeof d.no === 'string' && Array.isArray(d.items))) throw new Error('not a backup');
-    if (!confirm(`Replace everything here with ${data.docs.length} documents from the backup?`)) return;
-    store = { ...data, settings: { ...DEFAULT_SETTINGS, ...data.settings } };
+    const online = !!window.TSR_SYNC;
+    if (!confirm(online ? `Add ${data.docs.length} documents from the backup? Matching documents are overwritten.` : `Replace everything here with ${data.docs.length} documents from the backup?`)) return;
+    const kept = online ? store.docs.filter(o => !data.docs.some(d => d.id === o.id)) : [];
+    store = { settings: { ...DEFAULT_SETTINGS, ...data.settings }, docs: [...data.docs, ...kept], current: data.current, sync: store.sync, syncSettings: store.syncSettings };
     if (!store.docs.length) store.docs.push(newDoc('quote'));
     if (!cur()) store.current = store.docs[0].id;
     persist(); renderAll();

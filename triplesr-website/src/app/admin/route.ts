@@ -14,7 +14,7 @@ function page(html: string, status = 200) {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "private, no-store",
       "X-Robots-Tag": "noindex, nofollow",
-      "Content-Security-Policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; img-src data: blob:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
+      "Content-Security-Policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
     },
   });
 }
@@ -40,7 +40,8 @@ export async function GET(request: NextRequest) {
   if (!password) return loginPage(NOT_SET_UP, 503, false);
   if (!validSession(request.cookies.get(COOKIE)?.value, password)) return loginPage("Sign in to manage quotes and invoices.");
   const logout = `<form method="post" action="/admin/logout"><button class="ghost">Sign out</button></form>`;
-  return page(adminAppHtml.replace("<!--SIGN_OUT-->", logout));
+  const sync = `<script>window.TSR_SYNC="/admin/api"</script>`;
+  return page(adminAppHtml.replace("<!--SIGN_OUT-->", logout).replace("<!--SYNC_CONFIG-->", sync));
 }
 
 export async function POST(request: NextRequest) {

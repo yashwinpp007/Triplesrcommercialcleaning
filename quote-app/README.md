@@ -7,4 +7,4 @@ Documents are saved in the browser on this computer only. Use Saved > Download b
 After editing anything in `src/`, rebuild with `python3 quote-app/build.py`.
 
 The online copy is at `/admin` on the website. Rebuild, then commit `triplesr-website/src/admin/app.generated.ts`.
-It needs the `ADMIN_PASSWORD` env var (12+ characters) in Vercel. Each device keeps its own documents.
+It needs the `ADMIN_PASSWORD` env var (12+ characters) in Vercel. With an Upstash Redis database connected, devices share documents; without it each keeps its own.
