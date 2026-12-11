@@ -207,7 +207,7 @@ function paginate(d) {
       <div class="hero" style="background-image:url(${ASSETS.photo})"><div><div class="eye">Quotation</div><h1>A cleaner workplace, held to a higher standard.</h1><p>Prepared for <b>${esc(d.client || 'Client name')}</b></p></div></div>
       <div class="meta"><div><label>Quote no.</label><span>${esc(d.no)}</span></div><div><label>Date issued</label><span>${niceDate(d.date)}</span></div><div><label>Valid until</label><span>${niceDate(d.due)}</span></div><div><label>Prepared by</label><span>${esc(d.preparedBy || s.name.split(' ').slice(0, 2).join(' '))}</span></div></div>
       <div class="body"><div class="two">${clientCard}<div><p>Dear ${esc(first || 'Sir or Madam')},</p><p class="pre">${esc(d.letter)}</p><p>Warm regards,<br><b>${esc(s.name)}</b></p></div></div></div>
-      <div class="proof"><div><b>20+</b><span>Years experience</span></div><div><b>${esc(s.rating)}</b><span>${esc(s.reviews)}</span></div><div><b>24/7</b><span>Open every day</span></div><div><b>Free</b><span>On-site quotes</span></div></div>
+      <div class="proof"><div><b>20+</b><span>Years experience</span></div>${(s.rating + s.reviews).trim() ? `<div><b>${esc(s.rating)}</b><span>${esc(s.reviews)}</span></div>` : ''}<div><b>24/7</b><span>Open every day</span></div><div><b>Free</b><span>On-site quotes</span></div></div>
       <div class="rule"></div></section>`));
     newPage(false);
   } else {
