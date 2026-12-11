@@ -12,7 +12,7 @@ const lines = t => String(t || '').split('\n').map(s => s.trim()).filter(Boolean
 
 const KEY = 'tsr-app-v1';
 const DEFAULT_SETTINGS = {
-  name: 'Triple SR Commercial Cleaning', abn: '25 696 443 160', phone: '1300 557 279', email: 'triplesrservicespty@gmail.com',
+  name: 'Triple SR Cleaning Services Pty Ltd', abn: '25 696 443 160', phone: '1300 557 279', email: 'triplesrservicespty@gmail.com',
   web: 'triplesrcommercialcleaning.com.au', address: 'Glendenning NSW 2761', preparedBy: '',
   accountName: '', bsb: '', accountNo: '', gst: 'none', rating: '4.6 ★', reviews: '36 Google reviews',
   quoteTerms: ['All amounts are in Australian dollars (AUD).', 'This quote is valid until the date shown above.',
@@ -30,7 +30,11 @@ try {
   if (saved) store = { ...store, ...saved, settings: { ...DEFAULT_SETTINGS, ...saved.settings } };
 } catch (e) { alert('Saved data could not be read. Restore it from a backup file.'); }
 let tab = 'edit';
-const S = () => store.settings;
+const S = () => {
+  // Settings saved before the business was renamed move to the new name.
+  if (store.settings.name === 'Triple SR Commercial Cleaning') store.settings.name = DEFAULT_SETTINGS.name;
+  return store.settings;
+};
 const cur = () => store.docs.find(d => d.id === store.current);
 
 function persist() {
@@ -373,4 +377,5 @@ if (!cur()) {
   else { const d = newDoc('quote'); store.docs.push(d); store.current = d.id; }
 }
 document.fonts.ready.then(renderAll);
+$('#brand').src = ASSETS.logo;
 const img = new Image(); img.onload = renderPreview; img.src = ASSETS.logo; // re-measure once the logo has its size

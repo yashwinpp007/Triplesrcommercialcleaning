@@ -72,7 +72,7 @@ const HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
 async function buildDocx(d) {
   const s = S(), q = d.type === 'quote';
   drawingId = 0;
-  const logo = await jpeg(ASSETS.logo, true), photo = await jpeg(ASSETS.photo, false, 0.36);
+  const logo = await jpeg(ASSETS.logo), photo = await jpeg(ASSETS.photo, false, 0.36);
   const eyebrow = (t, o = {}) => P(R(t, { b: true, caps: true, color: TEAL, size: 7.5, track: 40 }), { keep: true, before: 220, after: 20, ...o });
   const heading = t => P(R(t, { b: true, color: NAVY, size: 15 }), { keep: true, after: 100 });
   const gap = () => P('', { after: 0 });

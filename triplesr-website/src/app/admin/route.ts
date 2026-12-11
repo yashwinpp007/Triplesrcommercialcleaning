@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { adminAppHtml } from "@/admin/app.generated";
+import { adminAppHtml, adminLogo } from "@/admin/app.generated";
 import {
   COOKIE, SESSION_SECONDS, adminPassword, clearFailures, createSession, isLocked,
   passwordMatches, recordFailure, sameOrigin, validSession,
@@ -24,11 +24,11 @@ function loginPage(message: string, status = 200, form = true) {
 <style>
 *{box-sizing:border-box;margin:0}body{min-height:100vh;display:grid;place-items:center;padding:20px;background:#0b2a5b;font:15px/1.5 "Avenir Next","Segoe UI",Arial,sans-serif;color:#0f1d33}
 main{width:100%;max-width:360px;background:#fff;border-radius:14px;padding:28px;border-top:6px solid #3b9c42}
-h1{font-size:20px;color:#0b2a5b}p{color:#55647c;margin:4px 0 18px;font-size:14px}
+img{display:block;width:100%;height:auto;margin-bottom:16px}h1{font-size:20px;color:#0b2a5b}p{color:#55647c;margin:4px 0 18px;font-size:14px}
 label{display:block;font-weight:600;font-size:13px;margin-bottom:5px}
 input,button{width:100%;font:inherit;border-radius:8px;padding:11px 12px;border:1px solid #c9d4e3}
 button{margin-top:14px;background:#1e7b3c;border-color:#1e7b3c;color:#fff;font-weight:700;cursor:pointer}
-</style></head><body><main><h1>Triple SR Admin</h1><p role="status">${message}</p>
+</style></head><body><main><img src="${adminLogo}" alt="Triple SR Cleaning Services Pty Ltd"><h1>Admin</h1><p role="status">${message}</p>
 ${form ? `<form method="post" action="/admin"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required autofocus><button>Sign in</button></form>` : ""}
 </main></body></html>`, status);
 }

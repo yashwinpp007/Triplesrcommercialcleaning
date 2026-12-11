@@ -49,12 +49,14 @@ textarea{resize:vertical;min-height:72px}
 #preview{width:210mm;margin:0 auto}
 .page{width:210mm;height:296.8mm;background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;margin-bottom:20px;box-shadow:0 10px 36px rgba(11,42,91,.18);font:9.4pt/1.5 var(--sans);color:var(--ink);overflow-wrap:anywhere}
 .rule{height:5px;flex:none;background:linear-gradient(90deg,var(--navy) 0 62%,var(--teal) 62% 84%,var(--green) 84%)}
-.logo{filter:brightness(1.05);display:block}
+.logo{display:block}
+.top .brand{height:38px;width:auto;display:block;background:#fff;border-radius:6px;padding:4px 8px}
+.top h1{display:flex;align-items:center;gap:10px}
 .head{display:flex;justify-content:space-between;align-items:center;padding:7mm 16mm 4mm;flex:none}
-.head .logo{height:15mm}
+.head .logo{height:12mm}
 .head .ref{text-align:right;font-size:7.6pt;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
 .head .ref b{display:block;color:var(--navy);font-size:11pt;letter-spacing:.04em}
-.head.first{align-items:flex-start;padding-bottom:5mm}.head.first .logo{height:25mm}
+.head.first{align-items:flex-start;padding-bottom:5mm}.head.first .logo{height:20mm}
 .title{text-align:right}.title h1{font-size:25pt;color:var(--navy);letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
 .title div{color:var(--muted);font-size:8.4pt}.title b{color:var(--navy);font-size:11pt}
 .body{flex:1;min-height:0;overflow:hidden;margin:0 16mm;padding-bottom:3mm;display:flow-root}
@@ -100,7 +102,7 @@ td b{color:var(--navy)}td small{display:block;font-size:7.8pt;color:var(--muted)
 .stamp{display:inline-block;border:2.5px solid var(--green);color:var(--green);font-weight:800;letter-spacing:.3em;padding:1mm 3mm 1mm 5mm;transform:rotate(-5deg);margin-top:2mm}
 /* cover */
 .cover-top{display:flex;justify-content:space-between;align-items:center;padding:7mm 16mm 6mm;flex:none}
-.cover-top .logo{height:30mm}
+.cover-top .logo{height:25mm}
 .cover-top .c{text-align:right;font-size:8.6pt;color:var(--muted);line-height:1.65}
 .cover-top .c b{display:block;font-size:15pt;color:var(--navy)}
 .hero{height:84mm;flex:none;position:relative;background:center 62%/cover}
@@ -133,7 +135,7 @@ td b{color:var(--navy)}td small{display:block;font-size:7.8pt;color:var(--muted)
 @media screen and (max-width:900px){.layout{grid-template-columns:1fr;height:auto;padding-top:0}.top{position:static;height:auto;flex-wrap:wrap;padding:10px}.top h1{width:100%}.tabs{position:static}aside{border-right:0}main{padding:12px 0}}
 </style></head><body>
 <header class="top">
- <h1>Triple SR <span>Quotes &amp; Invoices</span></h1>
+ <h1><img class="brand" id="brand" alt="Triple SR Cleaning Services Pty Ltd"> <span>Quotes &amp; Invoices</span></h1>
  <span id="sync-status" role="status"></span>
  <button class="ghost" data-act="new-quote">+ New quote</button>
  <button class="ghost" data-act="new-invoice">+ New invoice</button>
