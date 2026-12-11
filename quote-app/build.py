@@ -26,6 +26,37 @@ js = 'import(%s).then(m=>console.log(JSON.stringify(m.services.map(s=>({title:s.
 services = subprocess.run(['node', '--experimental-strip-types', '-e', js],
                           check=True, capture_output=True, text=True).stdout.strip()
 
+# Services offered on quotes but not listed on the public website.
+APP_ONLY_SERVICES = [{
+    'title': 'House Deep Cleaning and End of Lease Cleaning',
+    'included': [
+        'Kitchen benches, splashbacks, sink and cupboard fronts',
+        'Inside empty cupboards and drawers',
+        'Oven, cooktop and rangehood',
+        'Bathrooms and toilets: shower, bath, basin, tiles and mirrors',
+        'Floors vacuumed and mopped throughout',
+        'Skirting boards, door frames, doors and switch plates',
+        'Internal windows, sills and tracks',
+        'Built-in wardrobes, shelves and light fittings',
+        'Cobweb removal and bins emptied',
+    ],
+}, {
+    'title': 'Toilet Cleaning – Regular Maintenance',
+    'included': [
+        "Men's toilet cleaning and sanitisation",
+        "Women's toilet cleaning and sanitisation",
+        'Toilet bowls, seats and urinals cleaned and disinfected',
+        'Sinks, wash basins and taps cleaned and polished',
+        'Mirrors and glass surfaces cleaned',
+        'Benches, countertops and surrounding surfaces wiped down',
+        'Door handles and frequently touched surfaces disinfected',
+        'Waste bins emptied and rubbish disposed of',
+        'Floors swept, mopped and sanitised',
+        'Toilet paper, hand towels and soap replenished (if supplied by the client)',
+    ],
+}]
+services = json.dumps(json.loads(services) + APP_ONLY_SERVICES)
+
 html = (here / 'src/app.html').read_text()
 for key, value in {'__ASSETS__': json.dumps(assets), '__SERVICES__': services.replace('<', '\\u003c'),
                    '__DOCX__': (here / 'src/docx.js').read_text(), '__APP__': (here / 'src/app.js').read_text(),
